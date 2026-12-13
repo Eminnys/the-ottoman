@@ -37,6 +37,8 @@ def parse_args() -> argparse.Namespace:
     s.add_argument("--thickness", type=float, default=0.02, help="Deriden uzaklık (m)")
     s.add_argument("--skirt", choices=["knee", "thigh", "none"], default="none")
     s.add_argument("--skirt-flare", type=float, default=1.3, help="Etek alt/üst genişlik oranı")
+    s.add_argument("--slit", type=float, default=0.0,
+                   help="Önde ve arkada yırtmaç: eteğin alttan bu oranı açık (0 = yırtmaçsız)")
     s.add_argument("--sleeve-end", choices=["wrist", "elbow", "mid", "none"], default="none",
                    help="Kolluğun düz kesileceği yer")
     s.add_argument("--waist-top", action="store_true",
@@ -138,7 +140,7 @@ def hull_feet(obj: bpy.types.Object, arm: bpy.types.Object) -> None:
 
 
 def add_skirt(obj: bpy.types.Object, proxy: bpy.types.Object, arm: bpy.types.Object,
-              to: str, flare: float, thickness: float) -> None:
+              to: str, flare: float, thickness: float, slit: float = 0.0) -> None:
     """Kalçadan dize (ya da uyluk ortasına) inen, hafif genişleyen eliptik bir etek ekler."""
     top_z = gc.bone_head(arm, "thigh_l").z + 0.10
     knee_z = gc.bone_head(arm, "calf_l").z
@@ -160,8 +162,13 @@ def add_skirt(obj: bpy.types.Object, proxy: bpy.types.Object, arm: bpy.types.Obj
             ang = 2 * math.pi * s / segs
             row.append(bm.verts.new((cx + a0 * k * math.cos(ang), cy + b0 * k * 0.92 * math.sin(ang), z)))
         grid.append(row)
+    # Yırtmaç: ön (-Y) ve arka (+Y) ortadaki dilim, alttan slit oranı kadar açık bırakılır.
+    front, back = segs * 3 // 4, segs // 4
+    slit_from = rings - int(round(rings * slit))
     for r in range(rings):
         for s in range(segs):
+            if r >= slit_from and s in (front, back, front - 1, back - 1):
+                continue
             s2 = (s + 1) % segs
             bm.faces.new((grid[r][s], grid[r + 1][s], grid[r + 1][s2], grid[r][s2]))
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
@@ -208,7 +215,7 @@ def cmd_shape(args: argparse.Namespace) -> None:
         hull_feet(shell, arm)
     clean_cuts(shell, arm, args)
     if args.skirt != "none":
-        add_skirt(shell, proxy, arm, args.skirt, args.skirt_flare, args.thickness)
+        add_skirt(shell, proxy, arm, args.skirt, args.skirt_flare, args.thickness, args.slit)
     solidify_and_uv(shell)
 
     shell.data.materials.clear()

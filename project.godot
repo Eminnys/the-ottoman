@@ -12,7 +12,7 @@ config_version=5
 
 config/name="The Ottoman"
 config/description="Osmanlı döneminde geçen, yönet ve fethet temalı aksiyon-strateji oyunu."
-run/main_scene="res://scenes/test/equipment_test.tscn"
+run/main_scene="res://scenes/game/arena.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]

@@ -26,7 +26,7 @@ build() {
 }
 build salvar      Torso,Hips,Thighs,Calves          "--thickness 0.012 --leg-end midcalf --waist-top"                         0
 build cizme       Calves,Feet                       "--thickness 0.022 --leg-top knee --smooth 30 --hull-feet"               0
-build kaftan      Torso,Hips,UpperArms,Forearms     "--thickness 0.03 --skirt knee --sleeve-end wrist"                       0.45
+build kaftan      Torso,Hips,UpperArms,Forearms     "--thickness 0.03 --skirt knee --sleeve-end wrist --slit 0.6"            0.3
 build zincir_zirh Torso,Hips,UpperArms,Forearms     "--thickness 0.045 --skirt thigh --skirt-flare 1.1 --sleeve-end elbow --smooth 50" 0.45
 echo "Tamam."
 

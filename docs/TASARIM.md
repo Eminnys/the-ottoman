@@ -42,9 +42,14 @@ cilalı ve temiz bir yönet-ve-fethet oyunu. Tüm içerik özgündür.
 - Kod: `scripts/characters/humanoid.gd` (karakter), `scripts/characters/equipment_item.gd` (eşya).
 - Varlık araçları: `tools/` (Blender `bpy` + glTF-Transform). Hepsi `tools/build_equipment.sh` içinde.
 
+## Oynanabilir prototip (`scenes/game/arena.tscn`)
+- `Fighter` (ortak): can, saldırı (animasyonun %42'sinde önündeki yaya isabet), sendeleme, yuvarlanma, ölüm.
+- `Player`: üçüncü şahıs kamera (SpringArm), WASD, sol tık saldırı. `Enemy`: kovala + saldır yapay zekâsı.
+- Doğrulama: `tools/playtest.gd` oyunu otomatik oynar, durumu yazdırır, ekran görüntüsü alır.
+
 ## Bilinen sorunlar / sıradaki işler
-- Geniş duruşta (kılıç duruşu) şalvar kaftan eteğinden taşıyor → önü/arkası yırtmaçlı etek.
-- Kaftan dokusu sade, sırtta küçük lekeler → kuşak/yaka geometrisi + daha ayrıntılı doku isteği.
-- Şalvar dar (tayt gibi) → bolluk profili.
-- Zırh, şalvar, çizme henüz dokusuz (beyaz).
-- Ücretsiz animasyon setinde dövüş animasyonu az (Sword_Attack, Sword_Idle) → ek animasyon kaynağı.
+- Kaftan dokusu hâlâ sade (yaka/kenar süsü yok), sırtta açık renkli bir leke var.
+- Şalvar dar ve rengi deriye yakın → bolluk profili + koyu renk.
+- Vücut "süper kahraman" kaslı; giysiler kas hatlarını kısmen taşıyor → daha güçlü yumuşatma ya da farklı temel vücut.
+- Dövüş: tek saldırı animasyonu, blok yok; bir vuruş yakındaki tüm düşmanlara isabet ediyor.
+- Ek animasyon kaynağı gerekli (blok, farklı saldırılar, yay).

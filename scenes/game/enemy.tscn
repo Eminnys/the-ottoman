@@ -1,0 +1,31 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" path="res://scripts/characters/humanoid.gd" id="2_humanoid"]
+[ext_resource type="Resource" path="res://assets/equipment/items/salvar.tres" id="3_salvar"]
+[ext_resource type="Resource" path="res://assets/equipment/items/cizme.tres" id="4_cizme"]
+[ext_resource type="Resource" path="res://assets/equipment/items/zincir_zirh.tres" id="5_zirh"]
+[ext_resource type="Resource" path="res://assets/equipment/items/kilic.tres" id="6_kilic"]
+
+[sub_resource type="CapsuleShape3D" id="capsule"]
+radius = 0.35
+height = 1.8
+
+[node name="Enemy" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_enemy")
+team = 1
+max_health = 80.0
+run_speed = 3.6
+attack_damage = 15.0
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("capsule")
+
+[node name="Humanoid" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+script = ExtResource("2_humanoid")
+starting_equipment = Array[Resource]([ExtResource("3_salvar"), ExtResource("4_cizme"), ExtResource("5_zirh"), ExtResource("6_kilic")])
+idle_animation = &"Sword_Idle"
