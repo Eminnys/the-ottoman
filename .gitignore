@@ -1,0 +1,11 @@
+# Godot 4
+.godot/
+/android/
+*.tmp
+# OS / editor
+.DS_Store
+Thumbs.db
+*.blend1
+# Build çıktıları
+/build/
+/export/
