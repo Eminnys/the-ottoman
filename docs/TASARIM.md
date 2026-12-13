@@ -4,10 +4,20 @@
 Mount & Blade türünde (kampanya haritası + gerçek zamanlı savaş), Osmanlı döneminde geçen,
 cilalı ve temiz bir yönet-ve-fethet oyunu. Tüm içerik özgündür.
 
-## Bekleyen kararlar
-- [ ] Dönem (Kuruluş / Fatih / Kanuni / diğer)
-- [ ] Görsel tarz (stilize / gerçekçiye yakın)
-- [ ] İlk aşama
+## Kararlar
+- **Dönem:** Kuruluş — Ertuğrul Gazi dönemi (yaklaşık 1230–1281), Söğüt ve çevresi, Selçuklu uç bölgesi.
+  Oyun tarihi temel alır; herhangi bir dizi veya filmin karakter, kostüm ve görünümü kopyalanmaz.
+- **Görsel tarz:** Stilize low-poly. Ücretsiz (CC0) low-poly paketlerle uyumlu, düşük donanımda akıcı.
+  Tripo3D üretimleri de aynı stile uyacak şekilde düşük poligon ve sade dokuyla yapılır.
+- **İlk aşama:** Ekipman sistemi prototipi.
+
+## Dönemin dünyası (taslak)
+- **Taraflar:** Kayı obası ve diğer Türkmen obaları, Anadolu Selçuklu Devleti, Bizans tekfurları
+  (Bilecik, İnegöl, Karacahisar vb.), Moğol (İlhanlı) birlikleri, eşkıya ve haydutlar.
+- **Asker tipleri:** Alpler, Türkmen atlı okçuları, oba yayaları; Bizans piyadesi, mızraklı süvari ve
+  okçu; Moğol atlı okçusu. (Yeniçeri bu dönemde henüz yok.)
+- **Yönet:** Oba yönetimi — sürüler, yaylak/kışlak göçü, dokuma ve demircilik, obalar arası ittifak.
+- **Fethet:** Tekfur kalelerini kuşatma, uç bölgesinde toprak kazanma, Selçuklu'dan beylik onayı.
 
 ## Yol haritası
 1. **Ekipman sistemi prototipi** — tek ortak iskelet, modüler karakter, silah/zırh kuşanma
