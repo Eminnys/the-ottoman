@@ -7,8 +7,10 @@ cilalı ve temiz bir yönet-ve-fethet oyunu. Tüm içerik özgündür.
 ## Kararlar
 - **Dönem:** Kuruluş — Ertuğrul Gazi dönemi (yaklaşık 1230–1281), Söğüt ve çevresi, Selçuklu uç bölgesi.
   Oyun tarihi temel alır; herhangi bir dizi veya filmin karakter, kostüm ve görünümü kopyalanmaz.
-- **Görsel tarz:** Stilize low-poly. Ücretsiz (CC0) low-poly paketlerle uyumlu, düşük donanımda akıcı.
-  Tripo3D üretimleri de aynı stile uyacak şekilde düşük poligon ve sade dokuyla yapılır.
+- **Görsel tarz:** Yetişkin oranlarında, sade low-poly. Chibi (KayKit) tarzı denendi ve Mount & Blade
+  havasına uymadığı için bırakıldı.
+- **Karakter temeli:** Quaternius Universal Base Characters + Universal Animation Library (CC0).
+  Tek iskelet (Unreal mannequin düzeni, 65 kemik), tüm animasyonlar bu iskelet için.
 - **İlk aşama:** Ekipman sistemi prototipi.
 
 ## Dönemin dünyası (taslak)
@@ -27,9 +29,22 @@ cilalı ve temiz bir yönet-ve-fethet oyunu. Tüm içerik özgündür.
 5. **Cila** — ses, efekt, kayıt, denge
 
 ## Teknik temel: modüler karakter ve ekipman
-- Tüm insan karakterler **tek bir temel vücut ve tek bir iskelet** paylaşır; tüm animasyonlar bu iskelet için.
-- **Sert eşyalar** (silah, kalkan, miğfer, sadak): ayrı model, `BoneAttachment3D` ile ilgili kemiğe takılır.
-- **Giysiler/zırhlar**: bölgelere ayrılmış (gövde, bacak, ayak, eldiven, kafa) skinned mesh'ler;
-  aynı iskelete bağlanır, temel vücudun ağırlıkları Blender otomasyonuyla aktarılır,
-  kapanan vücut bölgeleri gizlenir.
-- 3D varlıklar Tripo3D ile üretilir veya CC0/uyumlu lisanslı kaynaklardan alınır.
+- Tüm insan karakterler **tek bir temel vücut ve tek bir iskelet** paylaşır.
+- Temel vücut 9 bölgeye ayrılmıştır: Head, Torso, Hips, UpperArms, Forearms, Hands, Thighs, Calves, Feet.
+  Her eşya altında kalıp taşabilecek bölgeleri `hides_regions` ile gizler.
+- **Sert eşyalar** (silah, yay, başlık): `EquipmentItem.attach_bone` kemiğine `BoneAttachment3D` ile takılır.
+  Tutuş açısı el kemiklerinden hesaplanır: sap, serçe parmaktan işaret parmağına uzanan eklem hizasında.
+- **Giysiler**: Tripo'nun sıfırdan ürettiği giysiler vücuda oturtulamadı (oranlar tutmuyor). Bunun yerine:
+  1. Şekil, temel vücudun ilgili bölgelerinden türetilir (şişirme, yumuşatma, temiz kesimler, etek, çizme burnu).
+  2. Bu şekil Tripo'ya yüklenir (`skip_normalization`, `use_original_uv`) ve `texture_model` ile dokulanır.
+  3. Dokulu model vücudun ağırlıklarıyla iskelete bağlanır; eteklerde ağırlık pelvis'e karıştırılır.
+  Katman sırası kalınlıkla sağlanır: şalvar < çizme < kaftan < zırh.
+- Kod: `scripts/characters/humanoid.gd` (karakter), `scripts/characters/equipment_item.gd` (eşya).
+- Varlık araçları: `tools/` (Blender `bpy` + glTF-Transform). Hepsi `tools/build_equipment.sh` içinde.
+
+## Bilinen sorunlar / sıradaki işler
+- Geniş duruşta (kılıç duruşu) şalvar kaftan eteğinden taşıyor → önü/arkası yırtmaçlı etek.
+- Kaftan dokusu sade, sırtta küçük lekeler → kuşak/yaka geometrisi + daha ayrıntılı doku isteği.
+- Şalvar dar (tayt gibi) → bolluk profili.
+- Zırh, şalvar, çizme henüz dokusuz (beyaz).
+- Ücretsiz animasyon setinde dövüş animasyonu az (Sword_Attack, Sword_Idle) → ek animasyon kaynağı.

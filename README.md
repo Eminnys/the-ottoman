@@ -4,14 +4,15 @@ Osmanlı döneminde geçen, **yönet ve fethet** temalı bir aksiyon-strateji oy
 Kampanya haritasında ordunu yönet, şehir ve kaleleri fethet, savaşlara bizzat katıl.
 
 - **Motor:** Godot 4.8 (Standard, GDScript)
-- **Durum:** Erken geliştirme — proje iskeleti
+- **Durum:** Erken geliştirme — modüler karakter ve ekipman prototipi
 
 ## Nasıl açılır?
 
 1. [Godot 4.8 Standard](https://godotengine.org/download) indir (.NET sürümü değil).
 2. Bu repoyu GitHub Desktop ile bilgisayarına klonla.
 3. Godot'yu aç → **Import** → repo klasöründeki `project.godot` dosyasını seç.
-4. Sağ üstteki ▶ (F5) ile çalıştır.
+4. Sağ üstteki ▶ (F5) ile çalıştır. Şu an **ekipman test sahnesi** açılır:
+   soldaki düğmelerle eşyaları kuşan/çıkar, animasyonları dene; sağ tık + sürükle ile kamerayı döndür.
 
 ## Klasör yapısı
 

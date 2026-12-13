@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/equipment_item.gd" id="1_item"]
+[ext_resource type="PackedScene" path="res://assets/equipment/weapons/kilic.glb" id="2_scene"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"kilic"
+display_name = "Kılıç"
+slot = 5
+scene = ExtResource("2_scene")
+hides_regions = PackedStringArray()
+attach_bone = &"hand_r"
+attach_position = Vector3(-0.028, 0.062, 0.008)
+attach_rotation_degrees = Vector3(-2.29, 89.72, 75.92)

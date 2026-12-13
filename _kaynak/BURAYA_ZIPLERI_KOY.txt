@@ -1,1 +1,0 @@
-Indirdigin zip dosyalarini bu klasore koy, sonra GitHub Desktop'ta Commit + Push yap.
