@@ -41,6 +41,12 @@ func add_akce(amount: int) -> void:
 func equip_from_bag(item: EquipmentItem) -> void:
 	if humanoid == null or not remove(item):
 		return
+	# İki elli silah ile kalkan birlikte kullanılamaz: çakışanı çantaya geri koy
+	var main := humanoid.get_equipped(EquipmentItem.Slot.MAIN_HAND)
+	if item.slot == EquipmentItem.Slot.OFF_HAND and main and main.weapon_kind == EquipmentItem.WeaponKind.TWO_HANDED:
+		items.append(humanoid.unequip(EquipmentItem.Slot.MAIN_HAND))
+	if item.weapon_kind == EquipmentItem.WeaponKind.TWO_HANDED and humanoid.get_equipped(EquipmentItem.Slot.OFF_HAND):
+		items.append(humanoid.unequip(EquipmentItem.Slot.OFF_HAND))
 	var previous := humanoid.equip(item)
 	if previous:
 		items.append(previous)

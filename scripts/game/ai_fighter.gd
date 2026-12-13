@@ -15,7 +15,9 @@ extends Fighter
 @export var max_attackers_per_target: int = 2
 ## Saldırılar arasındaki rastgele bekleme (oyuncuya nefes alacak zaman tanır).
 @export var think_delay: Vector2 = Vector2(0.7, 1.8)
-@export_range(0, 1) var block_chance: float = 0.25
+@export_range(0, 1) var block_chance: float = 0.3
+@export_range(0, 1) var dodge_chance: float = 0.15
+@export_range(0, 1) var combo_chance: float = 0.35
 @export var wander_radius: float = 4.0
 
 var home: Vector3
@@ -28,6 +30,8 @@ var _orbit_sign: float = 1.0
 var _wander_point: Vector3
 var _wander_wait: float = 0.0
 var _block_time: float = 0.0
+var _queue_combo := false
+var _reacted_to: int = -1
 var _bar: MeshInstance3D
 
 
@@ -51,12 +55,18 @@ func _decide_movement(delta: float) -> void:
 		_target = _find_target()
 		_retarget = 0.5
 	if _target == null:
+		face_target = null
 		_idle_behaviour(delta)
 		return
 
 	var to := _target.global_position - global_position
 	to.y = 0.0
 	var dist := to.length()
+	# Yakındayken hedefe dönük kal: yan/geri adımlarla dolaşır (canlı bir düello görüntüsü)
+	face_target = _target if dist < 7.0 else null
+	_react_to_attack(dist)
+	if state != State.FREE:
+		return
 	var my_turn := _target.attackers < max_attackers_per_target or _attack_target == _target
 	if dist > (engage_range if my_turn else wait_range):
 		_move_dir = to
@@ -65,14 +75,38 @@ func _decide_movement(delta: float) -> void:
 	if not my_turn:
 		# Sıra bekle: hedefin çevresinde yavaşça dön
 		_move_dir = to.normalized().cross(Vector3.UP) * _orbit_sign + to.normalized() * (dist - wait_range) * 0.5
-		_move_speed = walk_speed * 0.6
+		_move_speed = walk_speed
 		return
-	_move_dir = to * 0.001  # sadece hedefe dön
+	_move_dir = Vector3.ZERO
 	_move_speed = 0.0
 	if _wait <= 0.0 and can_act() and not blocking:
 		rotation.y = atan2(-to.x, -to.z)
 		attack(_target)
+		# Bazen arka arkaya vur (kombo)
+		if randf() < combo_chance:
+			_queue_combo = true
 		_wait = randf_range(think_delay.x, think_delay.y)
+
+
+## Hedef saldırıya kalkınca bazen blok yap, bazen geri sıçra.
+func _react_to_attack(dist: float) -> void:
+	if _target.state != State.ATTACKING or dist > 2.6 or _reacted_to == _target._current_attack_id:
+		return
+	_reacted_to = _target._current_attack_id
+	var r := randf()
+	if r < block_chance:
+		_block_time = randf_range(0.6, 1.2)
+	elif r < block_chance + dodge_chance:
+		dodge(-(_target.global_position - global_position))
+
+
+func _physics_process(delta: float) -> void:
+	super._physics_process(delta)
+	if _queue_combo and state == State.ATTACKING:
+		attack(_target)  # saldırı sürerken çağrılınca kombo kuyruğa girer
+		_queue_combo = false
+	elif state != State.ATTACKING:
+		_queue_combo = false
 
 
 func _idle_behaviour(delta: float) -> void:
@@ -125,7 +159,7 @@ func _find_target() -> Fighter:
 
 func _on_hit_received(_damage: float, _from: Fighter, blocked: bool) -> void:
 	if not blocked and randf() < block_chance:
-		_block_time = randf_range(0.8, 1.6)
+		_block_time = randf_range(0.8, 1.4)
 
 
 # --- Can barı ---------------------------------------------------------------

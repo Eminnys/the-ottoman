@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/equipment_item.gd" id="1_item"]
+[ext_resource type="PackedScene" path="res://assets/kaykit/characters/Knight.glb" id="2_scene"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"demir_dizlik"
+display_name = "Demir Dizlik"
+description = "Demir dizlik ve çizme."
+slot = 3
+scene = ExtResource("2_scene")
+armor = 14.0
+damage = 0.0
+weapon_kind = 0
+value = 90
+parts = PackedStringArray("LegLeft", "LegRight")

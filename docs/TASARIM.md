@@ -7,10 +7,10 @@ cilalı ve temiz bir yönet-ve-fethet oyunu. Tüm içerik özgündür.
 ## Kararlar
 - **Dönem:** Kuruluş — Ertuğrul Gazi dönemi (yaklaşık 1230–1281), Söğüt ve çevresi, Selçuklu uç bölgesi.
   Oyun tarihi temel alır; herhangi bir dizi veya filmin karakter, kostüm ve görünümü kopyalanmaz.
-- **Görsel tarz:** Yetişkin oranlarında, sade low-poly. Chibi (KayKit) tarzı denendi ve Mount & Blade
-  havasına uymadığı için bırakıldı.
-- **Karakter temeli:** Quaternius Universal Base Characters + Universal Animation Library (CC0).
-  Tek iskelet (Unreal mannequin düzeni, 65 kemik), tüm animasyonlar bu iskelet için.
+- **Görsel tarz (güncel):** Sevimli low-poly (KayKit). Gerçekçi yetişkin oranları (Quaternius) denendi;
+  oynanabilirlik ve animasyon zenginliği için KayKit'e geçildi (76 animasyon: kombo, blok, kaçınma, yan adım).
+- **Karakter temeli:** KayKit Adventurers (CC0). Ortak iskelet "Rig"; beden parçaları Head, Body, ArmLeft,
+  ArmRight, LegLeft, LegRight. Karakterler 0,8 ölçekle ~1,75 m.
 - **İlk aşama:** Ekipman sistemi prototipi.
 
 ## Dönemin dünyası (taslak)
@@ -28,28 +28,30 @@ cilalı ve temiz bir yönet-ve-fethet oyunu. Tüm içerik özgündür.
 4. **Yönet ve fethet** — kuşatma, tımar/sancak yönetimi, ilişkiler
 5. **Cila** — ses, efekt, kayıt, denge
 
-## Teknik temel: modüler karakter ve ekipman
-- Tüm insan karakterler **tek bir temel vücut ve tek bir iskelet** paylaşır.
-- Temel vücut 9 bölgeye ayrılmıştır: Head, Torso, Hips, UpperArms, Forearms, Hands, Thighs, Calves, Feet.
-  Her eşya altında kalıp taşabilecek bölgeleri `hides_regions` ile gizler.
-- **Sert eşyalar** (silah, yay, başlık): `EquipmentItem.attach_bone` kemiğine `BoneAttachment3D` ile takılır.
-  Tutuş açısı el kemiklerinden hesaplanır: sap, serçe parmaktan işaret parmağına uzanan eklem hizasında.
-- **Giysiler**: Tripo'nun sıfırdan ürettiği giysiler vücuda oturtulamadı (oranlar tutmuyor). Bunun yerine:
-  1. Şekil, temel vücudun ilgili bölgelerinden türetilir (şişirme, yumuşatma, temiz kesimler, etek, çizme burnu).
-  2. Bu şekil Tripo'ya yüklenir (`skip_normalization`, `use_original_uv`) ve `texture_model` ile dokulanır.
-  3. Dokulu model vücudun ağırlıklarıyla iskelete bağlanır; eteklerde ağırlık pelvis'e karıştırılır.
-  Katman sırası kalınlıkla sağlanır: şalvar < çizme < kaftan < zırh.
-- Kod: `scripts/characters/humanoid.gd` (karakter), `scripts/characters/equipment_item.gd` (eşya).
-- Varlık araçları: `tools/` (Blender `bpy` + glTF-Transform). Hepsi `tools/build_equipment.sh` içinde.
+## Teknik temel: modüler karakter ve ekipman (KayKit)
+- `Humanoid` (`scripts/characters/humanoid.gd`): bir KayKit karakterini beden/yüz olarak yükler, paketle gelen
+  silah/şapkaları kaldırır, ekipmanı takar, döngülü animasyonları düzeltir.
+- Giysi = başka bir KayKit karakterinin parçaları (`EquipmentItem.parts`) + isteğe bağlı renk dokusu
+  (`texture`). Örn. büyücünün ceketi kırmızı dokuyla "Kırmızı Kaftan" olur. Kapanan beden parçaları gizlenir.
+- Sert eşya = kemiğe takılır (`attach_bone`: handslot.r / handslot.l / head / chest). KayKit şapka ve
+  pelerinleri `node_name` ile kaynak karakterden alınır. Tripo eşyaları ölçeklenerek takılır.
+- Renk varyantları: `tools/make_textures.sh` (palet dokusunda ton kaydırma, deri tonları korunur).
+- Eşyalar: `tools/make_items.py` (36 eşya). Sınıflar: `scripts/core/game_state.gd` (`CLASSES`).
+- Eski gerçekçi hat (Quaternius + vücuttan giysi kabuğu: `tools/garment_shell.py`, `build_equipment.sh`)
+  araç olarak duruyor ama varlıkları projeden çıkarıldı.
 
 ## Oyun (`scenes/game/oba.tscn`)
 - **Oba** (`scripts/world/oba.gd`): sahne parçaları kodla yerleştirilir; görev durum makinesi
   (Bey ile konuş → kampı temizle → dön), 75. saniyede haydut baskını.
-- **Savaş** (`scripts/game/fighter.gd`): saldırı animasyonun %42'sinde isabet, vuruş başına en fazla 2 hedef,
-  blok (önden %85 azaltma), kısa sendeleme (0,45 sn) + 1,4 sn sendelememe süresi (üst üste dayak yok),
-  zırh: hasar × 100/(100+zırh). Yapay zekâ hasar çarpanı: haydut 0,45, müttefik 0,6.
+- **Savaş** (`scripts/game/fighter.gd`): 3 vuruşluk kombo (3. vuruş ×1,35), iki elli silahta geniş/dönerek
+  vuruş; blok (kalkanla %95, silahla %80; dayanıklılık biterse kırılır); yöne göre kaçınma (dokunulmazlık);
+  hedefe dönük hareket (yan/geri adım animasyonları); kısa sendeleme + sendelememe süresi;
+  dayanıklılık (saldırı/kaçınma/blok harcar). Zırh: hasar × 100/(100+zırh).
+  Yapay zekâ hasar çarpanı: haydut 0,45, müttefik 0,6.
 - **Yapay zekâ** (`scripts/game/ai_fighter.gd`): bir hedefe aynı anda en fazla 2 kişi saldırır, diğerleri
-  çevresinde bekler; darbe sonrası bazen blok; evinden uzaklaşınca döner; "peşimden gel" emri.
+  yan adımlarla çevresinde bekler; saldırıya blok ya da kaçınmayla tepki verir; kombo yapar; evinden
+  uzaklaşınca döner; "peşimden gel" emri.
+- **Ana menü** (`scenes/ui/main_menu.tscn`): ocak başında 4 sınıf, seçilen sınıf `GameState`'e yazılır.
 - **Envanter** (`scripts/characters/inventory.gd`, `scripts/ui/inventory_screen.gd`): çanta (24) + 7 yuva,
   ikonlar oyun içinde eşyanın modelinden render edilir (`scripts/ui/icon_renderer.gd`).
 - **Etkileşim**: `Interactable` (ganimet torbası, obadaşlar), E ile.
@@ -60,7 +62,6 @@ cilalı ve temiz bir yönet-ve-fethet oyunu. Tüm içerik özgündür.
 
 ## Bilinen sorunlar / sıradaki işler
 - Ses yok (efekt ve ortam sesi gerekiyor).
-- Kırmızı kaftanın arkasında açık renkli bir doku lekesi var; şalvar dar.
-- Tek saldırı animasyonu; blok için ayrı animasyon yok (kılıç duruşu kullanılıyor). Ek animasyon kaynağı gerekli.
-- Yay süs; menzilli savaş yok. Kalkanın koldaki açısı kaba ayarlı.
-- Kadın karakter, at binme, kampanya haritası henüz yok.
+- Menzilli savaş yok (yay/arbalet animasyonları pakette var, sistem kurulmadı).
+- At binme, kampanya haritası, ticaret henüz yok.
+- Bazı haydutların kapüşonu kadın yüzlü KayKit kafasını kullanıyor.

@@ -1,16 +1,17 @@
 [gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
 
 [ext_resource type="Script" path="res://scripts/characters/equipment_item.gd" id="1_item"]
-[ext_resource type="PackedScene" path="res://assets/equipment/clothing/salvar.glb" id="2_scene"]
+[ext_resource type="PackedScene" path="res://assets/kaykit/characters/Mage.glb" id="2_scene"]
 
 [resource]
 script = ExtResource("1_item")
 id = &"salvar"
-display_name = "Keten Şalvar"
-description = "Açık renkli keten şalvar."
+display_name = "Şalvar ve Çizme"
+description = "Koyu şalvar ve deri çizme."
 slot = 3
 scene = ExtResource("2_scene")
-hides_regions = PackedStringArray("Hips", "Thighs")
 armor = 3.0
 damage = 0.0
-value = 10
+weapon_kind = 0
+value = 15
+parts = PackedStringArray("LegLeft", "LegRight")

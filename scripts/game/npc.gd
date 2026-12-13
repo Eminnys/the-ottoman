@@ -7,6 +7,7 @@ extends Interactable
 @export var lines: PackedStringArray = ["Hoş geldin, yiğit."]
 @export var animation: StringName = &"Idle"
 @export var equipment: Array[EquipmentItem] = []
+@export var base_scene: PackedScene
 
 var humanoid: Humanoid
 var _line := 0
@@ -18,6 +19,8 @@ func _ready() -> void:
 	prompt = "%s ile konuş" % npc_name
 	humanoid = Humanoid.new()
 	humanoid.starting_equipment = equipment
+	if base_scene:
+		humanoid.base_scene = base_scene
 	humanoid.idle_animation = animation
 	humanoid.rotation.y = PI  # model +Z'ye bakar; düğümün -Z önü olsun
 	add_child(humanoid)

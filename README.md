@@ -4,36 +4,40 @@ Osmanlı döneminde geçen, **yönet ve fethet** temalı bir aksiyon-strateji oy
 Kampanya haritasında ordunu yönet, şehir ve kaleleri fethet, savaşlara bizzat katıl.
 
 - **Motor:** Godot 4.8 (Standard, GDScript)
-- **Durum:** Erken geliştirme — oba, görev, envanter ve savaş prototipi
+- **Durum:** Oynanabilir prototip — low-poly (KayKit) karakterler, oba, görev, envanter, dövüş
 
 ## Nasıl açılır?
 
 1. [Godot 4.8 Standard](https://godotengine.org/download) indir (.NET sürümü değil).
 2. Bu repoyu GitHub Desktop ile bilgisayarına klonla.
 3. Godot'yu aç → **Import** → repo klasöründeki `project.godot` dosyasını seç.
-4. Sağ üstteki ▶ (F5) ile çalıştır. **Kayı obasında** başlarsın.
+4. Sağ üstteki ▶ (F5) ile çalıştır. Ana menüde savaşçını seç, **Obaya Gir**.
 
 ### Ne var?
-- **Oba:** otağlar, ocak ateşi, koyun sürüsü, atlar; konuşulabilen obadaşlar (Ertuğrul Bey, demirci, çoban, yaşlı alp).
-- **Görev:** Ertuğrul Bey ile konuş → kuzeydeki haydut kampını temizle → ödülünü al. Arada haydutlar obaya baskın yapar.
-- **Savaş:** saldırı, blok, yuvarlanma; obanın alpleri seninle savaşır (F ile peşinden gelirler).
-- **Envanter:** 16 eşya (kaftanlar, gömlek, zırhlar, şalvarlar, çizme, başlıklar, kılıç, balta, kalkan, yay).
-  Ölen düşmanlar ganimet torbası bırakır; eşyaların zırh/hasar değerleri savaşı etkiler.
+- **4 sınıf:** Alp (kılıç-kalkan), Akıncı (balta, hızlı), Gazi (iki elli teber), Bacı (hançer, çok çevik).
+- **Oba:** otağlar, ocak ateşi, koyun sürüsü, atlar; konuşulabilen obadaşlar (Ertuğrul Bey, demirci, çoban,
+  yaşlı alp, Ayşe Hatun, Halime Ana).
+- **Görev:** Ertuğrul Bey ile konuş → kuzeydeki haydut kampını temizle → ödülünü al. Arada haydut baskını.
+- **Dövüş:** 3 vuruşluk kombo, blok, dört yöne kaçınma, hedef kilitleme, dayanıklılık; müttefik alpler.
+- **Envanter:** 36 eşya (kaftanlar, tunikler, zırhlar, başlıklar, pelerinler, kılıç/balta/teber/hançer,
+  kalkanlar). Ganimetten eşya ve akçe düşer; zırh/hasar değerleri savaşı etkiler.
 
 ### Kontroller
 
 | Tuş | Eylem |
 |---|---|
 | WASD / Fare | Hareket / kamera |
-| Sol tık | Saldır |
-| Sağ tık (basılı) | Blok (önden gelen darbeyi büyük ölçüde keser) |
-| Boşluk | Yuvarlan (yuvarlanırken darbe almazsın) |
+| Sol tık (art arda) | Saldır, kombo |
+| Sağ tık (basılı) | Blok (kalkanla neredeyse tüm hasarı keser) |
+| Boşluk | Kaçın (yöne göre; sırasında darbe almazsın) |
+| Q veya orta tık | Hedefe kilitlen / bırak |
 | Shift / Alt | Koş / yürü |
 | E | Konuş, ganimet al |
-| I veya Tab | Envanter (eşyaya tıkla: kuşan, yuvaya tıkla: çıkar) |
-| F | Obanın alpleri peşimden gelsin / beklesin |
-| R | Yeniden başla |
-| Esc | Fareyi serbest bırak |
+| I veya Tab | Envanter |
+| F | Alpler peşimden gelsin / beklesin |
+| R / M | Yeniden başla / ana menü |
+
+Saldırı, kaçınma ve blokladığın her darbe **dayanıklılık** (sarı bar) harcar.
 
 ## Klasör yapısı
 

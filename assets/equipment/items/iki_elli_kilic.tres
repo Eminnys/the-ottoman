@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/equipment_item.gd" id="1_item"]
+[ext_resource type="PackedScene" path="res://assets/kaykit/weapons/sword_2handed.gltf" id="2_scene"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"iki_elli_kilic"
+display_name = "İki Elli Kılıç"
+description = "Kalkanla kullanılmaz; geniş ve güçlü vuruşlar."
+slot = 5
+scene = ExtResource("2_scene")
+armor = 0.0
+damage = 58.0
+weapon_kind = 2
+value = 140
+attach_bone = &"handslot.r"
+attach_position = Vector3(0, 0.033, 0)
+attach_rotation_degrees = Vector3(0, 180, 0)
+attach_scale = 1.0

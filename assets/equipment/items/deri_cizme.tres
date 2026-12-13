@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/equipment_item.gd" id="1_item"]
+[ext_resource type="PackedScene" path="res://assets/kaykit/characters/Rogue.glb" id="2_scene"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"deri_cizme"
+display_name = "Deri Çizme"
+description = "Binici çizmesi."
+slot = 3
+scene = ExtResource("2_scene")
+armor = 4.0
+damage = 0.0
+weapon_kind = 0
+value = 20
+parts = PackedStringArray("LegLeft", "LegRight")

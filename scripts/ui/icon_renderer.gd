@@ -67,7 +67,22 @@ func _render(item: EquipmentItem) -> Texture2D:
 		c.free()
 	var model: Node3D = item.scene.instantiate()
 	_stage.add_child(model)
-	# Giyilen eşyalar iskeletsiz kalınca dinlenme (T) pozunda görünür; bu ikon için yeterli.
+	# Giysi/şapka bir KayKit karakterinin parçasıysa yalnızca o parçayı göster.
+	if not item.parts.is_empty() or item.node_name != &"":
+		for ba in model.find_children("*", "BoneAttachment3D", true, false):
+			if item.node_name == &"" or ba.find_child(String(item.node_name), true, false) == null:
+				ba.visible = false
+		for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+			var keep := item.parts.has(Humanoid._part_name(mi.name)) or mi.name == String(item.node_name)
+			if item.node_name != &"" and mi.get_parent() is BoneAttachment3D:
+				keep = mi.name == String(item.node_name)
+			mi.visible = keep
+			if keep and item.texture:
+				Humanoid._retexture(mi, item.texture)
+	elif item.texture:
+		for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+			Humanoid._retexture(mi, item.texture)
+	# Giyilen eşyalar iskelet animasyonsuz kalınca dinlenme pozunda görünür; ikon için yeterli.
 	var aabb := _world_aabb(model)
 	var center := aabb.get_center()
 	var size := maxf(aabb.size.x, maxf(aabb.size.y, aabb.size.z))
@@ -87,6 +102,8 @@ func _world_aabb(root: Node3D) -> AABB:
 	var result := AABB()
 	var first := true
 	for mi: MeshInstance3D in root.find_children("*", "MeshInstance3D", true, false):
+		if not mi.is_visible_in_tree():
+			continue
 		var box := mi.global_transform * mi.get_aabb()
 		if first:
 			result = box

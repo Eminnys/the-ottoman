@@ -4,9 +4,8 @@ extends Control
 ## Çantadaki eşyaya tıkla = kuşan, yuvaya tıkla = çıkar.
 
 const SLOT_ORDER: Array[EquipmentItem.Slot] = [
-	EquipmentItem.Slot.HEAD, EquipmentItem.Slot.BODY, EquipmentItem.Slot.ARMOR,
-	EquipmentItem.Slot.LEGS, EquipmentItem.Slot.FEET, EquipmentItem.Slot.MAIN_HAND,
-	EquipmentItem.Slot.OFF_HAND,
+	EquipmentItem.Slot.HEAD, EquipmentItem.Slot.BODY, EquipmentItem.Slot.LEGS,
+	EquipmentItem.Slot.ARMOR, EquipmentItem.Slot.MAIN_HAND, EquipmentItem.Slot.OFF_HAND,
 ]
 const HUMANOID_SCRIPT := preload("res://scripts/characters/humanoid.gd")
 
@@ -129,12 +128,12 @@ func _build_preview(vp: SubViewport) -> void:
 	_preview_root = Node3D.new()
 	vp.add_child(_preview_root)
 	_preview = HUMANOID_SCRIPT.new()
-	_preview.idle_animation = &"Sword_Idle"
+	_preview.idle_animation = &"Idle"
 	_preview_root.add_child(_preview)
 	var cam := Camera3D.new()
 	cam.fov = 32
 	vp.add_child(cam)
-	cam.look_at_from_position(Vector3(0, 1.1, 4.6), Vector3(0, 0.95, 0))
+	cam.look_at_from_position(Vector3(0, 1.2, 6.2), Vector3(0, 0.85, 0))
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-35, 25, 0)
 	sun.light_energy = 1.2

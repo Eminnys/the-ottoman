@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/equipment_item.gd" id="1_item"]
+[ext_resource type="PackedScene" path="res://assets/kaykit/weapons/sword_1handed.gltf" id="2_scene"]
+
+[resource]
+script = ExtResource("1_item")
+id = &"duz_kilic"
+display_name = "Düz Kılıç"
+description = "Bizans işi düz kılıç."
+slot = 5
+scene = ExtResource("2_scene")
+armor = 0.0
+damage = 30.0
+weapon_kind = 1
+value = 55
+attach_bone = &"handslot.r"
+attach_position = Vector3(0, 0.033, 0)
+attach_rotation_degrees = Vector3(0, 180, 0)
+attach_scale = 1.0

@@ -2,10 +2,11 @@
 
 [ext_resource type="Script" path="res://scripts/test/equipment_test.gd" id="1_test"]
 [ext_resource type="Script" path="res://scripts/characters/humanoid.gd" id="2_humanoid"]
-[ext_resource type="Resource" path="res://assets/equipment/items/salvar.tres" id="3_salvar"]
-[ext_resource type="Resource" path="res://assets/equipment/items/cizme.tres" id="4_cizme"]
-[ext_resource type="Resource" path="res://assets/equipment/items/kaftan.tres" id="5_kaftan"]
-[ext_resource type="Resource" path="res://assets/equipment/items/kilic.tres" id="6_kilic"]
+[ext_resource type="Resource" path="res://assets/equipment/items/salvar.tres" id="3_a"]
+[ext_resource type="Resource" path="res://assets/equipment/items/kaftan.tres" id="4_b"]
+[ext_resource type="Resource" path="res://assets/equipment/items/kilic.tres" id="5_c"]
+[ext_resource type="Resource" path="res://assets/equipment/items/kalkan.tres" id="6_d"]
+[ext_resource type="Resource" path="res://assets/equipment/items/bork.tres" id="7_e"]
 
 [sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
 sky_top_color = Color(0.36, 0.55, 0.82, 1)
@@ -45,8 +46,8 @@ mesh = SubResource("ground_mesh")
 
 [node name="Humanoid" type="Node3D" parent="."]
 script = ExtResource("2_humanoid")
-starting_equipment = Array[Resource]([ExtResource("3_salvar"), ExtResource("4_cizme"), ExtResource("5_kaftan"), ExtResource("6_kilic")])
-idle_animation = &"Sword_Idle"
+starting_equipment = Array[Resource]([ExtResource("3_a"), ExtResource("4_b"), ExtResource("5_c"), ExtResource("6_d"), ExtResource("7_e")])
+idle_animation = &"Idle"
 
 [node name="Camera3D" type="Camera3D" parent="."]
 fov = 50.0

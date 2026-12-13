@@ -1,21 +1,23 @@
 class_name EquipmentItem
 extends Resource
-## Kuşanılabilir tek bir eşya: giysi, zırh, silah, başlık...
+## Kuşanılabilir tek bir eşya: giysi, zırh, silah, kalkan, başlık, pelerin...
 ##
 ## İki tür eşya vardır:
-## * Giyilen (skinned): sahnesinde iskelete bağlı bir mesh vardır; karakterin iskeletine
-##   kemik adlarıyla bağlanır ve vücutla birlikte bükülür (kaftan, şalvar, zırh).
-## * Takılan (sert): bir kemiğe [member attach_bone] üzerinden sabitlenir (kılıç, yay, börk).
+## * Giyilen: [member scene] bir KayKit karakteridir; [member parts] (Body, ArmLeft...) o
+##   karakterden alınıp bizim iskeletimize bağlanır. [member texture] ile renk varyantı verilir.
+## * Takılan (sert): [member attach_bone] kemiğine takılır (kılıç, kalkan, börk, pelerin).
 
 enum Slot {
 	HEAD,       ## Başlık, börk, miğfer
-	BODY,       ## Kaftan, gömlek (üst giysi)
-	ARMOR,      ## Zincir zırh vb. (üst giysinin üstüne)
-	LEGS,       ## Şalvar
-	FEET,       ## Çizme
+	BODY,       ## Kaftan, gömlek, zırh (gövde + kollar)
+	ARMOR,      ## (eski) ayrı zırh yuvası - artık pelerin için kullanılıyor
+	LEGS,       ## Alt beden
+	FEET,       ## (kullanılmıyor - KayKit'te bacak ve ayak tek parça)
 	MAIN_HAND,  ## Sağ el silahı
-	OFF_HAND,   ## Sol el: yay, kalkan
+	OFF_HAND,   ## Sol el: kalkan
 }
+
+enum WeaponKind { NONE, ONE_HANDED, TWO_HANDED }
 
 @export var id: StringName
 @export var display_name: String
@@ -26,24 +28,31 @@ enum Slot {
 @export var armor: float = 0.0
 ## Silah hasarı (sadece silahlar için).
 @export var damage: float = 0.0
+@export var weapon_kind: WeaponKind = WeaponKind.NONE
 ## Değer (akçe) - ileride ticaret için.
 @export var value: int = 10
+## Doluysa eşyanın modelinde bu doku kullanılır (renk varyantı).
+@export var texture: Texture2D
 
-## Giyildiğinde gizlenecek vücut bölgeleri (Head, Torso, Hips, UpperArms, Forearms,
-## Hands, Thighs, Calves, Feet). Giysinin altında kalıp dışarı taşabilecek bölgeleri gizler.
+@export_group("Giyilen")
+## Kaynak karakterden alınacak parçalar: Head, Body, ArmLeft, ArmRight, LegLeft, LegRight.
+@export var parts: PackedStringArray = []
+## Gizlenecek beden parçaları; boşsa [member parts] kullanılır.
 @export var hides_regions: PackedStringArray = []
 
 @export_group("Sert eşya")
-## Boşsa eşya "giyilen" kabul edilir. Doluysa bu kemiğe takılır.
+## Boşsa eşya "giyilen" kabul edilir. Doluysa bu kemiğe takılır (handslot.r, head, chest...).
 @export var attach_bone: StringName = &""
-## Kemiğe göre konum/dönüş (eşyanın orijini tutma noktasıdır).
+## Kaynak sahnede alınacak düğüm (ör. "Knight_Helmet"); boşsa sahnenin tamamı takılır.
+@export var node_name: StringName = &""
 @export var attach_position: Vector3 = Vector3.ZERO
 @export var attach_rotation_degrees: Vector3 = Vector3.ZERO
+@export var attach_scale: float = 1.0
 
 
 const SLOT_NAMES := {
-	Slot.HEAD: "Başlık", Slot.BODY: "Üst giysi", Slot.ARMOR: "Zırh", Slot.LEGS: "Alt giysi",
-	Slot.FEET: "Ayakkabı", Slot.MAIN_HAND: "Silah", Slot.OFF_HAND: "Sol el",
+	Slot.HEAD: "Başlık", Slot.BODY: "Üst beden", Slot.ARMOR: "Pelerin", Slot.LEGS: "Alt beden",
+	Slot.FEET: "Ayak", Slot.MAIN_HAND: "Silah", Slot.OFF_HAND: "Kalkan",
 }
 
 
@@ -51,15 +60,21 @@ static func slot_name(s: Slot) -> String:
 	return SLOT_NAMES.get(s, "?")
 
 
+func hidden_parts() -> PackedStringArray:
+	return hides_regions if not hides_regions.is_empty() else parts
+
+
 ## Envanterde gösterilecek kısa bilgi satırı.
 func stats_text() -> String:
-	var parts: PackedStringArray = [slot_name(slot)]
+	var bits: PackedStringArray = [slot_name(slot)]
+	if weapon_kind == WeaponKind.TWO_HANDED:
+		bits.append("İki elli")
 	if damage > 0:
-		parts.append("Hasar %d" % damage)
+		bits.append("Hasar %d" % damage)
 	if armor > 0:
-		parts.append("Zırh %d" % armor)
-	parts.append("%d akçe" % value)
-	return " · ".join(parts)
+		bits.append("Zırh %d" % armor)
+	bits.append("%d akçe" % value)
+	return " · ".join(bits)
 
 
 func is_rigid() -> bool:
@@ -67,5 +82,5 @@ func is_rigid() -> bool:
 
 
 func attach_transform() -> Transform3D:
-	var basis := Basis.from_euler(attach_rotation_degrees * (PI / 180.0))
+	var basis := Basis.from_euler(attach_rotation_degrees * (PI / 180.0)).scaled(Vector3.ONE * attach_scale)
 	return Transform3D(basis, attach_position)

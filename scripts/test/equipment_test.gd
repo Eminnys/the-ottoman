@@ -9,12 +9,15 @@ extends Node3D
 const ITEM_DIR := "res://assets/equipment/items/"
 const ANIMATIONS: Array[Array] = [
 	[&"Idle", "Bekle"],
-	[&"Walk", "Yürü"],
-	[&"Jog_Fwd", "Koş"],
-	[&"Sword_Idle", "Kılıç duruşu"],
-	[&"Sword_Attack", "Kılıç saldırısı"],
-	[&"Hit_Chest", "Darbe al"],
-	[&"Death01", "Öl"],
+	[&"Walking_A", "Yürü"],
+	[&"Running_A", "Koş"],
+	[&"1H_Melee_Attack_Slice_Diagonal", "Kılıç 1"],
+	[&"1H_Melee_Attack_Chop", "Kılıç 2"],
+	[&"Blocking", "Blok"],
+	[&"Dodge_Left", "Kaçın"],
+	[&"Hit_A", "Darbe al"],
+	[&"Death_A", "Öl"],
+	[&"Cheer", "Sevin"],
 ]
 
 @export var orbit_distance: float = 3.2

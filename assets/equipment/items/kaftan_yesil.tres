@@ -1,16 +1,19 @@
-[gd_resource type="Resource" script_class="EquipmentItem" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="EquipmentItem" load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/characters/equipment_item.gd" id="1_item"]
-[ext_resource type="PackedScene" path="res://assets/equipment/clothing/kaftan_yesil.glb" id="2_scene"]
+[ext_resource type="PackedScene" path="res://assets/kaykit/characters/Mage.glb" id="2_scene"]
+[ext_resource type="Texture2D" path="res://assets/kaykit/textures/kaftan_yesil.png" id="3_tex"]
 
 [resource]
 script = ExtResource("1_item")
 id = &"kaftan_yesil"
 display_name = "Yeşil Kaftan"
-description = "Deri kenarlı zeytin yeşili yolculuk kaftanı."
+description = "Zeytin yeşili yolculuk kaftanı."
 slot = 1
 scene = ExtResource("2_scene")
-hides_regions = PackedStringArray("Hips", "Thighs", "UpperArms", "Forearms")
-armor = 7.0
+armor = 9.0
 damage = 0.0
+weapon_kind = 0
 value = 40
+texture = ExtResource("3_tex")
+parts = PackedStringArray("Body", "ArmLeft", "ArmRight")

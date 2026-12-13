@@ -1,4 +1,5 @@
 #!/bin/bash
+# NOT: Eski gerçekçi (Quaternius) hat. Oyun artık KayKit kullanıyor; bkz. tools/make_textures.sh ve make_items.py
 # Temel vücudu ve giysileri yeniden üretir. Gereken:
 #   UBC   : Quaternius "Universal Base Characters[Standard]" klasörü
 #   WORK  : ara dosyalar için klasör

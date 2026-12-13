@@ -8,6 +8,8 @@ var inventory: Inventory
 
 var _health: ProgressBar
 var _health_text: Label
+var _stamina: ProgressBar
+var _lock_marker: Label
 var _akce: Label
 var _objective: Label
 var _prompt: Label
@@ -22,6 +24,9 @@ func setup(p_player: Player) -> void:
 	player = p_player
 	inventory = player.get_node("Inventory")
 	player.health_changed.connect(_on_health)
+	player.stamina_changed.connect(func(c: float, m: float) -> void:
+		_stamina.max_value = m
+		_stamina.value = c)
 	inventory.changed.connect(_on_inventory_changed)
 	_on_health(player.health, player.max_health)
 	_on_inventory_changed()
@@ -51,6 +56,18 @@ func _ready() -> void:
 	_health_text = _outlined_label(16)
 	_health_text.position = Vector2(8, 1)
 	bar_box.add_child(_health_text)
+	_stamina = ProgressBar.new()
+	_stamina.custom_minimum_size = Vector2(320, 10)
+	_stamina.show_percentage = false
+	_stamina.value = 100
+	var sfill := StyleBoxFlat.new()
+	sfill.bg_color = Color(0.85, 0.75, 0.25)
+	sfill.set_corner_radius_all(2)
+	_stamina.add_theme_stylebox_override("fill", sfill)
+	var sbg := StyleBoxFlat.new()
+	sbg.bg_color = Color(0.1, 0.08, 0.06, 0.6)
+	_stamina.add_theme_stylebox_override("background", sbg)
+	top_left.add_child(_stamina)
 	_akce = _outlined_label(18)
 	_akce.add_theme_color_override("font_color", Color(1.0, 0.85, 0.4))
 	top_left.add_child(_akce)
@@ -96,9 +113,15 @@ func _ready() -> void:
 	var help := _outlined_label(14)
 	help.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	help.position = Vector2(20, -30)
-	help.text = "WASD hareket · Fare kamera · Sol tık saldır · Sağ tık blok · Boşluk yuvarlan · Shift koş · E etkileş · I envanter · F alpler peşimden · R yeniden başla"
+	help.text = "WASD hareket · Fare kamera · Sol tık saldır (art arda: kombo) · Sağ tık blok · Boşluk kaçın · Q kilitlen · Shift koş · E etkileş · I envanter · F alpler peşimden · R yeniden başla · M menü"
 	help.add_theme_color_override("font_color", Color(0.85, 0.82, 0.75, 0.85))
 	add_child(help)
+
+	_lock_marker = _outlined_label(28)
+	_lock_marker.text = "◆"
+	_lock_marker.add_theme_color_override("font_color", Color(1, 0.35, 0.25))
+	_lock_marker.visible = false
+	add_child(_lock_marker)
 
 	_inventory_screen = InventoryScreen.new()
 	_inventory_screen.visible = false
@@ -119,6 +142,14 @@ func _process(delta: float) -> void:
 		if _speech_time <= 0:
 			_speech.text = ""
 	if player:
+		var cam := get_viewport().get_camera_3d()
+		var locked := player.face_target
+		if locked and is_instance_valid(locked) and cam:
+			var p := locked.global_position + Vector3(0, 2.25, 0)
+			_lock_marker.visible = not cam.is_position_behind(p)
+			_lock_marker.position = cam.unproject_position(p) - Vector2(9, 18)
+		else:
+			_lock_marker.visible = false
 		var target := player.nearest_interactable()
 		_prompt.text = "[E] %s" % target.prompt if target and not _inventory_screen.visible else ""
 
