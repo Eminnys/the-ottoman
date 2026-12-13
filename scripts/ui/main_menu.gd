@@ -30,7 +30,7 @@ func _build_stage() -> void:
 	env.environment.background_mode = Environment.BG_SKY
 	env.environment.sky = sky
 	env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
-	env.environment.ambient_light_energy = 0.5
+	env.environment.ambient_light_energy = 0.8
 	env.environment.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.environment.glow_enabled = true
 	add_child(env)
@@ -41,6 +41,13 @@ func _build_stage() -> void:
 	sun.light_energy = 0.8
 	sun.shadow_enabled = true
 	add_child(sun)
+
+	# Önden yumuşak dolgu ışığı: ateş ve güneş arkada kaldığı için yüzler karanlık olmasın
+	var fill := DirectionalLight3D.new()
+	fill.rotation_degrees = Vector3(-25, 15, 0)
+	fill.light_color = Color(1.0, 0.85, 0.7)
+	fill.light_energy = 0.9
+	add_child(fill)
 
 	var ground := MeshInstance3D.new()
 	var disc := CylinderMesh.new()
