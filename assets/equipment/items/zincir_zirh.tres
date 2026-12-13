@@ -7,9 +7,10 @@
 script = ExtResource("1_item")
 id = &"zincir_zirh"
 display_name = "Zincir Zırh"
+description = "Demir halkalardan örülmüş, uyluğa inen zırh gömleği."
 slot = 2
 scene = ExtResource("2_scene")
 hides_regions = PackedStringArray("Hips", "UpperArms")
-attach_bone = &""
-attach_position = Vector3(0, 0, 0)
-attach_rotation_degrees = Vector3(0, 0, 0)
+armor = 35.0
+damage = 0.0
+value = 160

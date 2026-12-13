@@ -1,12 +1,17 @@
-[gd_scene load_steps=9 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="Script" path="res://scripts/game/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://scripts/characters/humanoid.gd" id="2_humanoid"]
-[ext_resource type="Resource" path="res://assets/equipment/items/salvar.tres" id="3_salvar"]
-[ext_resource type="Resource" path="res://assets/equipment/items/cizme.tres" id="4_cizme"]
-[ext_resource type="Resource" path="res://assets/equipment/items/kaftan.tres" id="5_kaftan"]
-[ext_resource type="Resource" path="res://assets/equipment/items/kilic.tres" id="6_kilic"]
-[ext_resource type="Resource" path="res://assets/equipment/items/bork.tres" id="7_bork"]
+[ext_resource type="Script" path="res://scripts/characters/inventory.gd" id="3_inv"]
+[ext_resource type="Resource" path="res://assets/equipment/items/salvar.tres" id="4_salvar"]
+[ext_resource type="Resource" path="res://assets/equipment/items/cizme.tres" id="5_cizme"]
+[ext_resource type="Resource" path="res://assets/equipment/items/kaftan.tres" id="6_kaftan"]
+[ext_resource type="Resource" path="res://assets/equipment/items/kilic.tres" id="7_kilic"]
+[ext_resource type="Resource" path="res://assets/equipment/items/bork.tres" id="8_bork"]
+[ext_resource type="Resource" path="res://assets/equipment/items/gomlek.tres" id="9_gomlek"]
+[ext_resource type="Resource" path="res://assets/equipment/items/sarik.tres" id="10_sarik"]
+[ext_resource type="Resource" path="res://assets/equipment/items/kalkan.tres" id="11_kalkan"]
+[ext_resource type="Resource" path="res://assets/equipment/items/yay.tres" id="12_yay"]
 
 [sub_resource type="CapsuleShape3D" id="capsule"]
 radius = 0.35
@@ -16,8 +21,8 @@ height = 1.8
 collision_layer = 2
 collision_mask = 3
 script = ExtResource("1_player")
+display_name = "Alp"
 max_health = 150.0
-attack_damage = 34.0
 
 [node name="Collision" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
@@ -26,8 +31,13 @@ shape = SubResource("capsule")
 [node name="Humanoid" type="Node3D" parent="."]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
 script = ExtResource("2_humanoid")
-starting_equipment = Array[Resource]([ExtResource("3_salvar"), ExtResource("4_cizme"), ExtResource("5_kaftan"), ExtResource("6_kilic"), ExtResource("7_bork")])
+starting_equipment = Array[Resource]([ExtResource("4_salvar"), ExtResource("5_cizme"), ExtResource("6_kaftan"), ExtResource("7_kilic"), ExtResource("8_bork")])
 idle_animation = &"Sword_Idle"
+
+[node name="Inventory" type="Node" parent="."]
+script = ExtResource("3_inv")
+items = Array[Resource]([ExtResource("9_gomlek"), ExtResource("10_sarik"), ExtResource("11_kalkan"), ExtResource("12_yay")])
+akce = 25
 
 [node name="CameraPivot" type="Node3D" parent="."]
 

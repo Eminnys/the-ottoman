@@ -2,7 +2,7 @@
 
 Yapılanlar:
   * Vücut + göz + kaş + seçilen saç/sakal tek iskelette birleştirilir.
-  * Vücut, baskın kemiğe göre bölgelere ayrılır (Body_Torso, Body_UpperArms ...).
+  * Vücut, baskın kemiğe göre bölgelere ayrılır (Body_Torso, Body_UpperArms ...); bilek ayrı bölgedir.
     Oyunda bir giysi bir bölgeyi örttüğünde o bölge gizlenir; böylece vücut giysiden taşmaz.
   * Dokular 1024 px'e indirilir (glTF-Transform gerekir) ve tek bir .glb dosyasına gömülür.
 
@@ -23,6 +23,7 @@ REGIONS: dict[str, tuple[str, ...]] = {
     "Hips": ("pelvis",),
     "UpperArms": ("upperarm_",),
     "Forearms": ("lowerarm_",),
+    "Wrists": (),  # ön kolun bileğe yakın son kısmı (aşağıda konuma göre atanır)
     "Hands": ("hand_", "index_", "middle_", "ring_", "pinky_", "thumb_"),
     "Thighs": ("thigh_",),
     "Calves": ("calf_",),
@@ -64,6 +65,14 @@ def split_body_by_region(body: bpy.types.Object) -> None:
     for v in mesh.vertices:
         best = max(v.groups, key=lambda g: g.weight, default=None)
         vert_region.append(region_of_bone(groups[best.group]) if best else "Torso")
+
+    # Bilek: ön kol köşelerinden ele 6 cm'den yakın olanlar ayrı bölge. Giysiler ön kolu
+    # gizlese bile bilek görünür kalır; kolluk ile el arasında boşluk oluşmaz.
+    arm = body.parent
+    hand_x = abs((arm.matrix_world @ arm.data.bones["hand_l"].head_local).x)
+    for i, v in enumerate(mesh.vertices):
+        if vert_region[i] == "Forearms" and abs((body.matrix_world @ v.co).x) > hand_x - 0.06:
+            vert_region[i] = "Wrists"
 
     region_names = list(REGIONS.keys())
     # Her bölgeye geçici bir materyal verip "materyale göre ayır" ile bölüyoruz.

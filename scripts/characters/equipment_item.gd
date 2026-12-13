@@ -19,8 +19,15 @@ enum Slot {
 
 @export var id: StringName
 @export var display_name: String
+@export_multiline var description: String = ""
 @export var slot: Slot = Slot.BODY
 @export var scene: PackedScene
+## Zırh değeri: gelen hasar 100 / (100 + toplam zırh) ile çarpılır.
+@export var armor: float = 0.0
+## Silah hasarı (sadece silahlar için).
+@export var damage: float = 0.0
+## Değer (akçe) - ileride ticaret için.
+@export var value: int = 10
 
 ## Giyildiğinde gizlenecek vücut bölgeleri (Head, Torso, Hips, UpperArms, Forearms,
 ## Hands, Thighs, Calves, Feet). Giysinin altında kalıp dışarı taşabilecek bölgeleri gizler.
@@ -32,6 +39,27 @@ enum Slot {
 ## Kemiğe göre konum/dönüş (eşyanın orijini tutma noktasıdır).
 @export var attach_position: Vector3 = Vector3.ZERO
 @export var attach_rotation_degrees: Vector3 = Vector3.ZERO
+
+
+const SLOT_NAMES := {
+	Slot.HEAD: "Başlık", Slot.BODY: "Üst giysi", Slot.ARMOR: "Zırh", Slot.LEGS: "Alt giysi",
+	Slot.FEET: "Ayakkabı", Slot.MAIN_HAND: "Silah", Slot.OFF_HAND: "Sol el",
+}
+
+
+static func slot_name(s: Slot) -> String:
+	return SLOT_NAMES.get(s, "?")
+
+
+## Envanterde gösterilecek kısa bilgi satırı.
+func stats_text() -> String:
+	var parts: PackedStringArray = [slot_name(slot)]
+	if damage > 0:
+		parts.append("Hasar %d" % damage)
+	if armor > 0:
+		parts.append("Zırh %d" % armor)
+	parts.append("%d akçe" % value)
+	return " · ".join(parts)
 
 
 func is_rigid() -> bool:

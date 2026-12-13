@@ -7,9 +7,13 @@
 script = ExtResource("1_item")
 id = &"kilic"
 display_name = "Kılıç"
+description = "Hafif kavisli tek ağızlı Türk kılıcı."
 slot = 5
 scene = ExtResource("2_scene")
 hides_regions = PackedStringArray()
+armor = 0.0
+damage = 34.0
+value = 80
 attach_bone = &"hand_r"
 attach_position = Vector3(-0.032, 0.106, 0.003)
 attach_rotation_degrees = Vector3(-2.29, 89.72, 75.92)

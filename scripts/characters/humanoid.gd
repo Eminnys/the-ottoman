@@ -43,12 +43,12 @@ func _ready() -> void:
 	play(idle_animation)
 
 
-## Eşyayı kendi yuvasına kuşanır; yuvadaki eski eşya çıkarılır.
-func equip(item: EquipmentItem) -> void:
+## Eşyayı kendi yuvasına kuşanır; yuvadaki eski eşya çıkarılıp döndürülür (yoksa null).
+func equip(item: EquipmentItem) -> EquipmentItem:
 	if item == null or item.scene == null:
 		push_warning("Geçersiz eşya: %s" % item)
-		return
-	unequip(item.slot)
+		return null
+	var previous := unequip(item.slot)
 	var nodes: Array[Node] = []
 	if item.is_rigid():
 		nodes.append(_attach_rigid(item))
@@ -58,17 +58,27 @@ func equip(item: EquipmentItem) -> void:
 	_slot_nodes[item.slot] = nodes
 	_refresh_body_visibility()
 	equipment_changed.emit(item.slot)
+	return previous
 
 
-func unequip(slot: EquipmentItem.Slot) -> void:
+## Yuvadaki eşyayı çıkarır ve döndürür (yuva boşsa null).
+func unequip(slot: EquipmentItem.Slot) -> EquipmentItem:
 	if not _equipped.has(slot):
-		return
+		return null
+	var item: EquipmentItem = _equipped[slot]
 	for node: Node in _slot_nodes[slot]:
 		node.queue_free()
 	_equipped.erase(slot)
 	_slot_nodes.erase(slot)
 	_refresh_body_visibility()
 	equipment_changed.emit(slot)
+	return item
+
+
+func get_all_equipped() -> Array[EquipmentItem]:
+	var out: Array[EquipmentItem] = []
+	out.assign(_equipped.values())
+	return out
 
 
 func get_equipped(slot: EquipmentItem.Slot) -> EquipmentItem:

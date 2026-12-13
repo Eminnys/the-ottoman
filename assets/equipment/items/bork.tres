@@ -7,9 +7,13 @@
 script = ExtResource("1_item")
 id = &"bork"
 display_name = "Börk"
+description = "Kürk kenarlı keçe börk. Göçebe alplerin başlığı."
 slot = 0
 scene = ExtResource("2_scene")
 hides_regions = PackedStringArray()
+armor = 3.0
+damage = 0.0
+value = 15
 attach_bone = &"Head"
 attach_position = Vector3(0, 0.1, -0.01)
 attach_rotation_degrees = Vector3(-1.66, 0, 0)

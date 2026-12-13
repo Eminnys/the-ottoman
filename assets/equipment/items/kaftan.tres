@@ -7,9 +7,10 @@
 script = ExtResource("1_item")
 id = &"kaftan"
 display_name = "Kırmızı Kaftan"
+description = "Altın sırmalı, yırtmaçlı kırmızı yün kaftan."
 slot = 1
 scene = ExtResource("2_scene")
 hides_regions = PackedStringArray("Hips", "Thighs", "UpperArms", "Forearms")
-attach_bone = &""
-attach_position = Vector3(0, 0, 0)
-attach_rotation_degrees = Vector3(0, 0, 0)
+armor = 6.0
+damage = 0.0
+value = 45

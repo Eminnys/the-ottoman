@@ -12,12 +12,14 @@ config_version=5
 
 config/name="The Ottoman"
 config/description="Osmanlı döneminde geçen, yönet ve fethet temalı aksiyon-strateji oyunu."
-run/main_scene="res://scenes/game/arena.tscn"
+run/main_scene="res://scenes/game/oba.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
 
 [autoload]
 
 GameState="*res://scripts/core/game_state.gd"
+Effects="*res://scripts/core/effects.gd"
+IconRenderer="*res://scripts/ui/icon_renderer.gd"
 
 [display]
 

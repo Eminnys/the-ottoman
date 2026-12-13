@@ -42,14 +42,25 @@ cilalı ve temiz bir yönet-ve-fethet oyunu. Tüm içerik özgündür.
 - Kod: `scripts/characters/humanoid.gd` (karakter), `scripts/characters/equipment_item.gd` (eşya).
 - Varlık araçları: `tools/` (Blender `bpy` + glTF-Transform). Hepsi `tools/build_equipment.sh` içinde.
 
-## Oynanabilir prototip (`scenes/game/arena.tscn`)
-- `Fighter` (ortak): can, saldırı (animasyonun %42'sinde önündeki yaya isabet), sendeleme, yuvarlanma, ölüm.
-- `Player`: üçüncü şahıs kamera (SpringArm), WASD, sol tık saldırı. `Enemy`: kovala + saldır yapay zekâsı.
-- Doğrulama: `tools/playtest.gd` oyunu otomatik oynar, durumu yazdırır, ekran görüntüsü alır.
+## Oyun (`scenes/game/oba.tscn`)
+- **Oba** (`scripts/world/oba.gd`): sahne parçaları kodla yerleştirilir; görev durum makinesi
+  (Bey ile konuş → kampı temizle → dön), 75. saniyede haydut baskını.
+- **Savaş** (`scripts/game/fighter.gd`): saldırı animasyonun %42'sinde isabet, vuruş başına en fazla 2 hedef,
+  blok (önden %85 azaltma), kısa sendeleme (0,45 sn) + 1,4 sn sendelememe süresi (üst üste dayak yok),
+  zırh: hasar × 100/(100+zırh). Yapay zekâ hasar çarpanı: haydut 0,45, müttefik 0,6.
+- **Yapay zekâ** (`scripts/game/ai_fighter.gd`): bir hedefe aynı anda en fazla 2 kişi saldırır, diğerleri
+  çevresinde bekler; darbe sonrası bazen blok; evinden uzaklaşınca döner; "peşimden gel" emri.
+- **Envanter** (`scripts/characters/inventory.gd`, `scripts/ui/inventory_screen.gd`): çanta (24) + 7 yuva,
+  ikonlar oyun içinde eşyanın modelinden render edilir (`scripts/ui/icon_renderer.gd`).
+- **Etkileşim**: `Interactable` (ganimet torbası, obadaşlar), E ile.
+- **Canlılık**: rüzgârda sallanan çimen (MultiMesh + shader), ocak ateşi (parçacık + titreyen ışık),
+  dolaşan koyunlar, darbe parçacıkları, kısa duraksama (hit-stop), kamera sarsıntısı.
+- Eşyalar `tools/make_items.py` ile üretilir (zırh, hasar, değer, açıklama).
+- Doğrulama: `tools/playtest.tscn` oyunu otomatik oynar (görev, envanter, savaş, ganimet) ve görüntü alır.
 
 ## Bilinen sorunlar / sıradaki işler
-- Kaftan dokusu hâlâ sade (yaka/kenar süsü yok), sırtta açık renkli bir leke var.
-- Şalvar dar ve rengi deriye yakın → bolluk profili + koyu renk.
-- Vücut "süper kahraman" kaslı; giysiler kas hatlarını kısmen taşıyor → daha güçlü yumuşatma ya da farklı temel vücut.
-- Dövüş: tek saldırı animasyonu, blok yok; bir vuruş yakındaki tüm düşmanlara isabet ediyor.
-- Ek animasyon kaynağı gerekli (blok, farklı saldırılar, yay).
+- Ses yok (efekt ve ortam sesi gerekiyor).
+- Kırmızı kaftanın arkasında açık renkli bir doku lekesi var; şalvar dar.
+- Tek saldırı animasyonu; blok için ayrı animasyon yok (kılıç duruşu kullanılıyor). Ek animasyon kaynağı gerekli.
+- Yay süs; menzilli savaş yok. Kalkanın koldaki açısı kaba ayarlı.
+- Kadın karakter, at binme, kampanya haritası henüz yok.
